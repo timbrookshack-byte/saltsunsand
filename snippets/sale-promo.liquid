@@ -1,0 +1,130 @@
+{%- doc -%}
+  Renders the current sale's offer line for a product: the shopper's saving when
+  the variant is discounted, and the shipping offer alone when it is not.
+
+  Rendered inside the section's `Price-{section}-{product}` element on purpose.
+  On a variant change theme.js re-fetches the section and swaps only a fixed
+  list of regions by id — Price among them, a custom block not. Anywhere else
+  the saving would keep the previous variant's figure after a switch, which is
+  a wrong discount claim rather than a cosmetic bug.
+
+  The saving is computed exactly as product-price.liquid computes its own
+  "Save" figure, down to the currency-code setting and the round, so the two
+  numbers on the page can never disagree. Keep them in step.
+
+  Three tiers: the sale tag, then the benefit in bold, then the terms muted
+  beneath. The shipping offer is a chip rather than a line of terms because it
+  is half of what is being offered, not a footnote.
+
+  CAMPAIGN COPY, ends 21 December 2026 (the last pre-Christmas dispatch cutoff).
+  It hides itself after that date so a passed deadline cannot outlive the sale.
+  Delete this snippet and its two render tags in main-product.liquid when the
+  sale is over.
+
+  @param {object} product - Product to describe.
+  @param {object} [variant] - Variant to price. Defaults to the product's selected or first available.
+
+  @example
+  {% render 'sale-promo', product: product %}
+{%- enddoc -%}
+
+{%- liquid
+  assign sale_target = variant | default: product.selected_or_first_available_variant
+
+  comment
+    Free shipping is an order-level threshold, in cents to match variant.price.
+  endcomment
+  assign sale_free_shipping_min = 10000
+
+  comment
+    A gift card is not part of a sitewide discount and ships nothing, so
+    neither half of the message is true of one.
+  endcomment
+  assign sale_show = true
+  if product.gift_card?
+    assign sale_show = false
+  endif
+  if sale_target == blank
+    assign sale_show = false
+  endif
+
+  comment
+    Self-expire at the end of 21 Dec, Brisbane (UTC+10, no DST). Fails open if
+    the date cannot be parsed: showing the offer a little long during the sale
+    beats hiding a live offer because of a filter quirk.
+  endcomment
+  assign sale_now = 'now' | date: '%s' | plus: 0
+  assign sale_ends = '2026-12-22T00:00:00+10:00' | date: '%s' | plus: 0
+  if sale_ends > 0 and sale_now > sale_ends
+    assign sale_show = false
+  endif
+-%}
+
+{%- if sale_show -%}
+  {%- liquid
+    assign sale_compare_at = sale_target.compare_at_price
+    assign sale_price = sale_target.price
+
+    assign sale_on_sale = false
+    if sale_compare_at > sale_price
+      assign sale_on_sale = true
+    endif
+
+    comment
+      Where the item alone already clears the threshold, say the shipping is
+      included rather than restating a condition the shopper has already met.
+      Below it, naming the threshold is both accurate and a reason to add more.
+    endcomment
+    if sale_price >= sale_free_shipping_min
+      assign sale_shipping = 'Free shipping included'
+    else
+      assign sale_shipping = 'Free shipping on orders over $100'
+    endif
+
+    if sale_on_sale
+      assign sale_saved_value = sale_compare_at | minus: sale_price
+      if settings.currency_code_enabled
+        assign sale_saved_money = sale_saved_value | money_with_currency
+      else
+        assign sale_saved_money = sale_saved_value | money
+      endif
+      assign sale_saved_pct = sale_saved_value | times: 100.0 | divided_by: sale_compare_at | round
+    endif
+  -%}
+  {%- comment -%}
+    The tag uses the store's own sale colour (color_sale_tag, #e11d48) rather
+    than a colour invented for the campaign: every sale badge and struck price
+    on the site already uses it, so it reads as a price event without the
+    shopper learning anything new. Deliberately not the button colour, which
+    has to keep meaning "press this".
+  {%- endcomment -%}
+  <div class="sale-promo" style="margin-block-start: var(--sp-2d5);">
+    <span
+      style="display: inline-block; background: rgb(var(--color-sale-tag)); color: rgb(var(--color-sale-tag-text)); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; line-height: 1.2;"
+    >
+      {{- 'Last Chance Sale' -}}
+    </span>
+
+    {%- if sale_on_sale -%}
+      <p
+        class="text-sm font-bold leading-tight"
+        style="margin: var(--sp-2) 0 0 0; color: rgb(var(--color-success-text));"
+      >
+        You&rsquo;re saving {{ sale_saved_money }} ({{ sale_saved_pct }}%) on this item
+      </p>
+    {%- endif -%}
+
+    <p style="margin: var(--sp-1d5) 0 0 0;">
+      <span
+        class="text-sm font-bold leading-tight"
+        style="display: inline-block; background: rgb(var(--color-success-background)); color: rgb(var(--color-success-text)); padding: 5px 10px; border-radius: 4px;"
+      >
+        {{- sale_shipping -}}
+      </span>
+    </p>
+
+    <p class="text-opacity text-xs font-medium leading-tight" style="margin: var(--sp-1d5) 0 0 0;">
+      {{- 'ends Monday 21 Dec' -}}
+    </p>
+  </div>
+{%- endif -%}

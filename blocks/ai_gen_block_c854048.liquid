@@ -1,6 +1,6 @@
 {% doc %}
   @prompt
-    Make an eye catching Black Friday Sales Banner with a block heading and subtext that is made for desktop and mobile. make sure it suite the current theme
+    Make an eye catching sales banner with a block heading and subtext that is made for desktop and mobile. make sure it suite the current theme
 {% enddoc %}
 {% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
 
@@ -146,7 +146,7 @@
 
 {% schema %}
 {
-  "name": "Black Friday banner",
+  "name": "Sale banner",
   "tag": null,
   "settings": [
     {
@@ -157,7 +157,7 @@
       "type": "inline_richtext",
       "id": "heading",
       "label": "Heading",
-      "default": "BLACK FRIDAY SALE"
+      "default": "LAST CHANCE SALE!"
     },
     {
       "type": "inline_richtext",
@@ -334,7 +334,7 @@
   ],
   "presets": [
     {
-      "name": "Black Friday banner"
+      "name": "Sale banner"
     }
   ]
 }

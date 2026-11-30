@@ -60,10 +60,10 @@
       "blocks": {
         "ai_gen_block_c854048_N4c86C": {
           "type": "ai_gen_block_c854048",
-          "name": "Black Friday banner",
+          "name": "Last Chance banner",
           "settings": {
-            "heading": "BLACK FRIDAY SALE IS LIVE",
-            "subtext": "Up to 40% off sitewide - Free Shipping for orders over $100!",
+            "heading": "LAST CHANCE SALE!",
+            "subtext": "UP TO 40% OFF WITH FREE SHIPPING OVER $100",
             "max_width": 1200,
             "text_alignment": "center",
             "spacing_between": 8,
@@ -113,6 +113,78 @@
       ],
       "name": "Countdown banner",
       "settings": {}
+    },
+    "christmas-cutoffs": {
+      "type": "christmas-cutoffs",
+      "blocks": {
+          "cutoff-1": {
+            "type": "cutoff",
+            "settings": {
+              "destination": "WA",
+              "cutoff": "Thu 17 Dec"
+            }
+          },
+          "cutoff-2": {
+            "type": "cutoff",
+            "settings": {
+              "destination": "NT",
+              "cutoff": "Thu 17 Dec"
+            }
+          },
+          "cutoff-3": {
+            "type": "cutoff",
+            "settings": {
+              "destination": "VIC",
+              "cutoff": "Fri 18 Dec"
+            }
+          },
+          "cutoff-4": {
+            "type": "cutoff",
+            "settings": {
+              "destination": "SA",
+              "cutoff": "Fri 18 Dec"
+            }
+          },
+          "cutoff-5": {
+            "type": "cutoff",
+            "settings": {
+              "destination": "TAS",
+              "cutoff": "Fri 18 Dec"
+            }
+          },
+          "cutoff-6": {
+            "type": "cutoff",
+            "settings": {
+              "destination": "NSW / ACT",
+              "cutoff": "Mon 21 Dec"
+            }
+          },
+          "cutoff-7": {
+            "type": "cutoff",
+            "settings": {
+              "destination": "QLD",
+              "cutoff": "Mon 21 Dec"
+            }
+          }
+      },
+      "block_order": [
+          "cutoff-1",
+          "cutoff-2",
+          "cutoff-3",
+          "cutoff-4",
+          "cutoff-5",
+          "cutoff-6",
+          "cutoff-7"
+      ],
+      "settings": {
+        "heading": "Christmas delivery cutoffs",
+        "summary_note": "order by Mon 21 Dec for QLD & NSW",
+        "dispatch_note": "Dispatched from Brisbane, QLD. Dates are the last order dates for delivery before Christmas.",
+        "hide_after": "2026-12-24",
+        "open_by_default": false,
+        "color_background": "#171717",
+        "color_text": "#ffffff"
+      }
     },
     "collection-list": {
       "type": "collection-list",
@@ -358,7 +430,7 @@
       "blocks": {
         "ai_gen_block_c854048_HPfX3f": {
           "type": "ai_gen_block_c854048",
-          "name": "Black Friday banner",
+          "name": "Boxing Day banner",
           "disabled": true,
           "settings": {
             "heading": "BOXING DAY SALE",
@@ -823,6 +895,7 @@
     "17618737105903b28e",
     "1761865477be258271",
     "blocks_7bkRKB",
+    "christmas-cutoffs",
     "collection-list",
     "featured_product_RcrBRN",
     "blocks_Q3Bqky",
