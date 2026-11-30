@@ -40,7 +40,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 16px;
+      padding-block: 10px;
+      padding-inline: var(--page-padding);
       cursor: pointer;
       list-style: none;
       font-size: 13px;
@@ -64,7 +65,8 @@
     }
     #shopify-section-{{ section.id }} .xc[open] .xc__chev { transform: rotate(180deg); }
     #shopify-section-{{ section.id }} .xc__panel {
-      padding: 0 16px 14px;
+      padding-inline: var(--page-padding);
+      padding-bottom: 14px;
       border-top: 1px solid rgb(255 255 255 / 0.12);
       margin-top: 2px;
       padding-top: 14px;
