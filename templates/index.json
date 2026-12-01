@@ -60,25 +60,25 @@
       "blocks": {
         "ai_gen_block_c854048_N4c86C": {
           "type": "ai_gen_block_c854048",
-          "name": "Black Friday banner",
+          "name": "Last Chance banner",
           "settings": {
-            "heading": "HALF YEARLY SALE",
-            "subtext": "Up to 40% off sitewide - Free Shipping for orders over $100!",
+            "heading": "LAST CHANCE SALE!",
+            "subtext": "UP TO 40% OFF WITH FREE SHIPPING OVER $100",
             "max_width": 1200,
             "text_alignment": "center",
-            "spacing_between": 16,
+            "spacing_between": 8,
             "heading_size_desktop": 72,
             "subtext_size_desktop": 20,
             "padding_desktop": 30,
             "heading_size_mobile": 32,
             "subtext_size_mobile": 16,
             "padding_mobile": 20,
-            "background_color": "#0097b2",
+            "background_color": "#e11d48",
             "heading_color": "#ffffff",
             "subtext_color": "#ffffff",
-            "accent_color": "#e11d48",
+            "accent_color": "#ffffff",
             "show_pattern": true,
-            "pattern_color": "#e11d48",
+            "pattern_color": "#ffffff",
             "pattern_opacity": 15
           },
           "blocks": {}
@@ -113,6 +113,78 @@
       ],
       "name": "Countdown banner",
       "settings": {}
+    },
+    "christmas-cutoffs": {
+      "type": "christmas-cutoffs",
+      "blocks": {
+          "cutoff-1": {
+            "type": "cutoff",
+            "settings": {
+              "destination": "WA",
+              "cutoff": "Thu 17 Dec"
+            }
+          },
+          "cutoff-2": {
+            "type": "cutoff",
+            "settings": {
+              "destination": "NT",
+              "cutoff": "Thu 17 Dec"
+            }
+          },
+          "cutoff-3": {
+            "type": "cutoff",
+            "settings": {
+              "destination": "VIC",
+              "cutoff": "Fri 18 Dec"
+            }
+          },
+          "cutoff-4": {
+            "type": "cutoff",
+            "settings": {
+              "destination": "SA",
+              "cutoff": "Fri 18 Dec"
+            }
+          },
+          "cutoff-5": {
+            "type": "cutoff",
+            "settings": {
+              "destination": "TAS",
+              "cutoff": "Fri 18 Dec"
+            }
+          },
+          "cutoff-6": {
+            "type": "cutoff",
+            "settings": {
+              "destination": "NSW / ACT",
+              "cutoff": "Mon 21 Dec"
+            }
+          },
+          "cutoff-7": {
+            "type": "cutoff",
+            "settings": {
+              "destination": "QLD",
+              "cutoff": "Mon 21 Dec"
+            }
+          }
+      },
+      "block_order": [
+          "cutoff-1",
+          "cutoff-2",
+          "cutoff-3",
+          "cutoff-4",
+          "cutoff-5",
+          "cutoff-6",
+          "cutoff-7"
+      ],
+      "settings": {
+        "heading": "Christmas delivery cutoffs",
+        "summary_note": "order by Mon 21 Dec for QLD & NSW",
+        "dispatch_note": "Dispatched from Brisbane, QLD. Dates are the last order dates for delivery before Christmas.",
+        "hide_after": "2026-12-24",
+        "open_by_default": false,
+        "color_background": "#171717",
+        "color_text": "#ffffff"
+      }
     },
     "collection-list": {
       "type": "collection-list",
@@ -253,12 +325,112 @@
         "rounded": false
       }
     },
+    "featured_product_RcrBRN": {
+      "type": "featured-product",
+      "blocks": {
+        "title_MKzwPt": {
+          "type": "title",
+          "settings": {
+            "title_size": "product-title-md",
+            "title_size_mobile": "product-title-md",
+            "title_tag": "h2",
+            "show_price": true,
+            "show_rating": true
+          }
+        },
+        "variant_picker_wx6Lw7": {
+          "type": "variant_picker",
+          "settings": {
+            "enable_dynamic_variants": true,
+            "show_variant_labels": true,
+            "picker_type": "button",
+            "enable_color_swatches": true,
+            "color_swatch_type": "color",
+            "size_chart": ""
+          }
+        },
+        "description_i9DKTa": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+            "text_size": "text-base"
+          }
+        },
+        "buy_buttons_zmt7JN": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "show_price": false,
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true,
+            "enable_back_in_stock": false,
+            "show_back_in_stock_name": false,
+            "show_back_in_stock_phone": false
+          }
+        },
+        "pickup_availability_VpTrY3": {
+          "type": "pickup_availability",
+          "settings": {}
+        },
+        "share_Kq9AFV": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share",
+            "show_help_desk": true,
+            "help_label": "Need help?",
+            "help_page": "",
+            "help_page_external": false
+          }
+        },
+        "read_more_QmF6Ud": {
+          "type": "read_more",
+          "settings": {}
+        },
+        "spinning_text_XfQqP9": {
+          "type": "spinning_text",
+          "settings": {
+            "text": "Featured product"
+          }
+        }
+      },
+      "block_order": [
+        "title_MKzwPt",
+        "variant_picker_wx6Lw7",
+        "description_i9DKTa",
+        "buy_buttons_zmt7JN",
+        "pickup_availability_VpTrY3",
+        "share_Kq9AFV",
+        "read_more_QmF6Ud",
+        "spinning_text_XfQqP9"
+      ],
+      "name": "t:sections.featured-product.name",
+      "settings": {
+        "product": "escape-pod-hanging-chair",
+        "enable_sticky_info": true,
+        "media_size": 66,
+        "gallery_layout": "thumbnail",
+        "thumbnail_position": "beside",
+        "image_ratio": "adapt_first",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_autoplay": false,
+        "enable_video_looping": false,
+        "mobile_layout": "partial",
+        "image_ratio_mobile": "adapt_first",
+        "mobile_thumbnail": false,
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
     "blocks_Q3Bqky": {
       "type": "_blocks",
       "blocks": {
         "ai_gen_block_c854048_HPfX3f": {
           "type": "ai_gen_block_c854048",
-          "name": "Black Friday banner",
+          "name": "Boxing Day banner",
           "disabled": true,
           "settings": {
             "heading": "BOXING DAY SALE",
@@ -723,7 +895,9 @@
     "17618737105903b28e",
     "1761865477be258271",
     "blocks_7bkRKB",
+    "christmas-cutoffs",
     "collection-list",
+    "featured_product_RcrBRN",
     "blocks_Q3Bqky",
     "featured-collections",
     "scrolling-text-1",

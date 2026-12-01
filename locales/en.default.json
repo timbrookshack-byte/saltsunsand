@@ -567,7 +567,8 @@
       "waiting_for_stock": "Inventory on the way",
       "pre_order_arriving": "Pre-order now to secure yours — arriving {{ date }}",
       "pre_order_arriving_soon": "Pre-order now to secure yours — arriving soon",
-      "pre_order_available_count": "Only {{ count }} left to reserve!"
+      "pre_order_available_count": "Only {{ count }} left to reserve!",
+      "pre_order_badge": "Pre-order · {{ date }}"
     },
     "pickup_availability": {
       "title": "Pickup availability",
