@@ -1,79 +1,34 @@
 {%- doc -%}
-  Decides whether the cart currently qualifies for free shipping, so the
-  shipping estimator can strike out rates the way checkout already does.
+  Outputs the destinations where shipping is free, as a JSON array of country
+  names, for the shipping estimator to compare the shopper's selection against.
 
-  Outputs one of three things, and the empty string is meaningful:
-    "true"  - the cart has reached the threshold
-    "false" - a threshold is configured and the cart has not reached it
-    ""      - no threshold is configured, so the caller must leave rates alone
+  WHY COUNTRY AND NOT CART VALUE. The store's "Free Shipping" automatic
+  discount (active since March 2024, no end date) is set to:
+    - no minimum subtotal or quantity
+    - no maximum shipping price, so it covers every rate however dear
+    - destination Australia only
+  So every Australian order ships free whatever it costs, and nothing outside
+  Australia does. A cart-total threshold would be the wrong test in both
+  directions: it would quote a charge to an Australian cart under the
+  threshold, and it would promise free shipping on a large US order.
 
-  The third case matters. `/cart/shipping_rates.json` returns undiscounted
-  carrier rates, so the estimator cannot tell on its own whether shipping will
-  end up free; with nothing configured it should show the rate as the carrier
-  gave it rather than guess.
+  Note this is deliberately NOT tied to the free shipping bar's threshold
+  setting. That setting drives a "spend more to reach free shipping" message,
+  which is a separate (and currently inaccurate) claim; the estimator quotes
+  money, so it follows the discount instead.
 
-  The threshold format is the free shipping bar's own setting, so this accepts
-  either a plain amount or per-currency pairs such as "AUD:100,USD:80", and
-  excludes gift wrap from the total exactly as free-shipping-bar.liquid does.
-  Sharing one rule is the point: the estimator and the progress bar sit on the
-  same page, and a shopper who is told "you have earned free shipping" must not
-  then be quoted a shipping charge two inches below it.
+  The names must match the values in the estimator's country select, which
+  Shopify builds with `all_country_option_tags` and whose values are country
+  NAMES in the storefront's locale -- not ISO codes. On a translated
+  storefront these names change, so the comparison would stop matching and the
+  estimator would simply fall back to showing the undiscounted rate. That is
+  the safe direction to fail, but if this store is ever translated, revisit it.
 
-  This follows the THEME's configured threshold, which is what the rest of the
-  page already promises. It is not read from the Shopify discount itself, so if
-  the two ever drift apart, fix the setting rather than this snippet.
-
-  @param {string} amounts - The raw minimum_amount setting, or blank.
+  KEEP IN STEP WITH SHOPIFY. If the discount's destinations change, or it is
+  given a minimum or a maximum shipping price, change this snippet to match.
+  Liquid cannot read discounts, so nothing here can notice on its own.
 
   @example
-  {% capture state %}{% render 'free-shipping-state', amounts: block.settings.minimum_amount %}{% endcapture %}
+  {% capture free_countries %}{% render 'free-shipping-state' %}{% endcapture %}
 {%- enddoc -%}
-
-{%- liquid
-  assign fs_minimum = ''
-
-  if amounts != blank
-    assign fs_amounts = amounts | remove: ' '
-
-    if fs_amounts contains ':'
-      assign fs_pairs = fs_amounts | split: ','
-      for fs_pair in fs_pairs
-        assign fs_parts = fs_pair | split: ':'
-        assign fs_code = fs_parts | first | upcase
-        if fs_code == cart.currency.iso_code
-          assign fs_minimum = fs_parts | last
-          break
-        endif
-      endfor
-    else
-      assign fs_minimum = fs_amounts
-    endif
-  endif
-
-  if fs_minimum == ''
-    echo ''
-  else
-    assign fs_total = cart.total_price
-
-    comment
-      Gift wrap is a product line but not a reason to have earned free
-      shipping, so it comes off the total here as it does on the bar.
-    endcomment
-    if cart != empty and settings.gift_wrap_product != blank and settings.gift_wrap_product.available
-      assign fs_wrap_variant = settings.gift_wrap_product.first_available_variant
-      assign fs_wrap_items = cart.items | where: 'variant_id', fs_wrap_variant.id
-      assign fs_wrap_total = 0
-      for fs_item in fs_wrap_items
-        assign fs_wrap_total = fs_wrap_total | plus: fs_item.final_line_price
-      endfor
-      assign fs_total = fs_total | minus: fs_wrap_total
-    endif
-
-    assign fs_minimum_cents = fs_minimum | times: 100
-    if fs_total >= fs_minimum_cents
-      echo 'true'
-    else
-      echo 'false'
-    endif
-  endif
--%}
+["Australia"]

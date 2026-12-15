@@ -462,7 +462,7 @@ if (!customElements.get('shipping-calculator')) {
           .then((response) => response.json())
           .then((parsedState) => {
             if (parsedState.shipping_rates) {
-              this.formatShippingRates(parsedState.shipping_rates);
+              this.formatShippingRates(parsedState.shipping_rates, country);
             }
             else {
               this.formatError(parsedState);
@@ -494,15 +494,24 @@ if (!customElements.get('shipping-calculator')) {
         `;
       }
 
-      formatShippingRates(shippingRates) {
+      formatShippingRates(shippingRates, country) {
         // `/cart/shipping_rates.json` returns raw carrier rates with no
-        // discounts applied, so a cart that will ship free at checkout still
-        // gets a price back here. `data-free-shipping` carries the same
-        // threshold decision the free shipping bar on this page uses, so the
-        // estimator cannot contradict the bar sitting above it. It is empty
-        // when no threshold is configured -- then show the rate untouched
-        // rather than guess at a discount.
-        const freeShipping = this.dataset.freeShipping === 'true';
+        // discounts applied, so a destination that ships free at checkout
+        // still gets a price back here. The store's free shipping discount is
+        // by destination with no minimum and no cap, so the test is where the
+        // order is going, not what it is worth -- a cart-total threshold would
+        // quote a charge to a small Australian order and promise free shipping
+        // on a large American one.
+        let freeShipping = false;
+        try {
+          const freeCountries = JSON.parse(this.dataset.freeShippingCountries || '[]');
+          freeShipping = freeCountries.includes(country);
+        }
+        catch (error) {
+          // Malformed list: quote the rate as the carrier gave it. Showing a
+          // real price we are unsure about beats promising a free one.
+          freeShipping = false;
+        }
 
         const shippingRatesList = shippingRates.map(({ presentment_name, currency, price }) => {
           // A rate the carrier itself returns as zero is already free; striking

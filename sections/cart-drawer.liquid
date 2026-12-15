@@ -590,17 +590,8 @@
                           <div class="modal__content flex flex-col overflow-hidden" id="cart_drawer_shipping_calculator"></div>
                         {%- else -%}
                           <div class="modal__content flex flex-col overflow-hidden" id="cart_drawer_shipping_calculator">
-                            {%- liquid
-                              assign ship_free_amounts = ''
-                              if section.settings.show_free_shipping_bar
-                                assign ship_free_amounts = section.settings.free_shipping_minimum_amount
-                              endif
-                              capture ship_free_state
-                                render 'free-shipping-state', amounts: ship_free_amounts
-                              endcapture
-                              assign ship_free_state = ship_free_state | strip
-                            -%}
-                            <form class="modal__scrollable grid gap-4" action="{{ routes.cart_url }}" method="POST" novalidate is="shipping-calculator" data-free-shipping="{{ ship_free_state }}">
+                            {%- capture ship_free_countries -%}{%- render 'free-shipping-state' -%}{%- endcapture -%}
+                            <form class="modal__scrollable grid gap-4" action="{{ routes.cart_url }}" method="POST" novalidate is="shipping-calculator" data-free-shipping-countries="{{ ship_free_countries | strip | escape }}">
                               <country-province class="grid gap-4"{% if shop.customer_accounts_enabled and customer %} data-country="{{ customer.default_address.country }}"{% if customer.default_address.province != '' %} data-province="{{ customer.default_address.province }}"{% endif %}{% endif %}>
                                 <div class="field">
                                   <select
