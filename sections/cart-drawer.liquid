@@ -88,29 +88,12 @@
             {%- endif -%}
             <div class="drawer__scrollable relative flex flex-col gap-9 grow shrink{% if cart == empty %} hidden{% endif %}">
               {%- liquid
+                comment
+                  See main-cart: destination decides free shipping now, so the
+                  amount is only an on/off switch here.
+                endcomment
                 if section.settings.show_free_shipping_bar and section.settings.free_shipping_minimum_amount != blank
-                  assign minimum_amounts = section.settings.free_shipping_minimum_amount | remove: ' '
-                  assign show_free_shipping_bar = false
-        
-                  if minimum_amounts contains ':'
-                    assign minimum_amounts = minimum_amounts | split: ','
-                    for amount in minimum_amounts
-                      assign amount_parts = amount | split: ':'
-                      assign currency_code = amount_parts | first | upcase
-                      if currency_code == cart.currency.iso_code
-                        assign minimum_amount = amount_parts | last
-                        assign show_free_shipping_bar = true
-                        break
-                      endif
-                    endfor
-                  else
-                    assign minimum_amount = minimum_amounts
-                    assign show_free_shipping_bar = true
-                  endif
-                  
-                  if show_free_shipping_bar
-                    render 'free-shipping-bar', minimum_amount: minimum_amount
-                  endif
+                  render 'free-shipping-bar'
                 endif
               -%}
 

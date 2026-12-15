@@ -668,29 +668,14 @@
 
                   {%- when 'free_shipping' -%}
                     {%- liquid
+                      comment
+                        The amount is no longer parsed here: free shipping is
+                        decided by destination, not cart value, so the snippet
+                        makes that call. A value left in the setting still acts
+                        as the merchant's on/off switch for showing the notice.
+                      endcomment
                       if block.settings.minimum_amount != blank
-                        assign minimum_amounts = block.settings.minimum_amount | remove: ' '
-                        assign show_free_shipping_bar = false
-              
-                        if minimum_amounts contains ':'
-                          assign minimum_amounts = minimum_amounts | split: ','
-                          for amount in minimum_amounts
-                            assign amount_parts = amount | split: ':'
-                            assign currency_code = amount_parts | first | upcase
-                            if currency_code == cart.currency.iso_code
-                              assign minimum_amount = amount_parts | last
-                              assign show_free_shipping_bar = true
-                              break
-                            endif
-                          endfor
-                        else
-                          assign minimum_amount = minimum_amounts
-                          assign show_free_shipping_bar = true
-                        endif
-                        
-                        if show_free_shipping_bar
-                          render 'free-shipping-bar', minimum_amount: minimum_amount
-                        endif
+                        render 'free-shipping-bar'
                       endif
                     -%}
 
