@@ -22,7 +22,7 @@
       },
       "go_to_item": "Dodieties uz vienumu {{ index }}",
       "drag": "Velciet",
-      "back_to_top": "Atpakaļ uz augšu",
+      "back_to_top": "Atpakaļ uz augšu"
     },
     "404": {
       "title": "Lapa nav atrasta",

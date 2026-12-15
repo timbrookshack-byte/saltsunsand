@@ -248,7 +248,7 @@
       "read_more": "Read more",
       "read_more_context": "about {{ title }}",
       "comments_context": "on {{ title }}",
-      "view_posts_tagged": "Show articles tagged {{ tag }}",
+      "view_posts_tagged": "Show articles tagged {{ tag }}"
     },
     "comments": {
       "title": "Leave a comment",
