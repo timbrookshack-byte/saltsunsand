@@ -138,7 +138,8 @@
         "error": "Egy vagy több hiba történt a szállítási díjak lekérése során:",
         "not_found": "Sajnáljuk, nem szállítunk az Ön címére.",
         "one_result": "Az Ön címére egy szállítási díj vonatkozik:",
-        "multiple_results": "Az Ön címére többféle szállítási díj vonatkozik:"
+        "multiple_results": "Az Ön címére többféle szállítási díj vonatkozik:",
+        "free": "INGYENES"
       },
       "discount": {
         "title": "Kedvezmény",

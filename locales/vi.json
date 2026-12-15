@@ -138,7 +138,8 @@
         "error": "Đã xảy ra một hoặc nhiều lỗi khi truy xuất phí vận chuyển:",
         "not_found": "Xin lỗi, chúng tôi không gửi đến địa chỉ của bạn.",
         "one_result": "Có một mức phí vận chuyển cho địa chỉ của bạn:",
-        "multiple_results": "Có nhiều mức phí vận chuyển cho địa chỉ của bạn:"
+        "multiple_results": "Có nhiều mức phí vận chuyển cho địa chỉ của bạn:",
+        "free": "MIỄN PHÍ"
       },
       "discount": {
         "title": "Giảm giá",

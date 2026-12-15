@@ -495,8 +495,31 @@ if (!customElements.get('shipping-calculator')) {
       }
 
       formatShippingRates(shippingRates) {
+        // `/cart/shipping_rates.json` returns raw carrier rates with no
+        // discounts applied, so a cart that will ship free at checkout still
+        // gets a price back here. `data-free-shipping` carries the same
+        // threshold decision the free shipping bar on this page uses, so the
+        // estimator cannot contradict the bar sitting above it. It is empty
+        // when no threshold is configured -- then show the rate untouched
+        // rather than guess at a discount.
+        const freeShipping = this.dataset.freeShipping === 'true';
+
         const shippingRatesList = shippingRates.map(({ presentment_name, currency, price }) => {
-          return `<li>${presentment_name}: ${currency} ${price}</li>`;
+          // A rate the carrier itself returns as zero is already free; striking
+          // out "0.00" would be nonsense, so just name it.
+          const alreadyFree = parseFloat(price) === 0;
+
+          if (!freeShipping && !alreadyFree) {
+            return `<li>${presentment_name}: ${currency} ${price}</li>`;
+          }
+
+          const freeLabel = `<strong>${theme.shippingCalculatorStrings.free}</strong>`;
+
+          if (alreadyFree) {
+            return `<li>${presentment_name}: ${freeLabel}</li>`;
+          }
+
+          return `<li>${presentment_name}: <s>${currency} ${price}</s> ${freeLabel}</li>`;
         });
         if (shippingRates.length) {
           this.resultsElement.classList.remove('alert--error');

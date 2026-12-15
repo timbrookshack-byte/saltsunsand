@@ -138,7 +138,8 @@
         "error": "Notika viena vai vairākas kļūdas, mēģinot iegūt piegādes tarifus:",
         "not_found": "Atvainojiet, mēs nesūtām uz jūsu adresi.",
         "one_result": "Jūsu adresei ir viena piegādes cena:",
-        "multiple_results": "Jūsu adresei ir vairāki piegādes tarifi:"
+        "multiple_results": "Jūsu adresei ir vairāki piegādes tarifi:",
+        "free": "BEZMAKSAS"
       },
       "discount": {
         "title": "Atlaide",

@@ -138,7 +138,8 @@
         "error": "Yksi tai useampi virhe tapahtui toimituskulujen hakemisen aikana:",
         "not_found": "Anteeksi, emme toimita osoitteeseesi.",
         "one_result": "Teidän osoitteellenne on yksi toimitushinta:",
-        "multiple_results": "Osoitteellesi on useita toimitushintoja:"
+        "multiple_results": "Osoitteellesi on useita toimitushintoja:",
+        "free": "ILMAINEN"
       },
       "discount": {
         "title": "Alennus",

@@ -138,7 +138,8 @@
         "error": "Gönderim ücretleri alınırken bir veya daha fazla hata oluştu:",
         "not_found": "Üzgünüz, adresinize gönderim yapmıyoruz.",
         "one_result": "Adresiniz için tek bir gönderim ücreti vardır:",
-        "multiple_results": "Adresiniz için birden fazla kargo ücreti var:"
+        "multiple_results": "Adresiniz için birden fazla kargo ücreti var:",
+        "free": "ÜCRETSİZ"
       },
       "discount": {
         "title": "İndirim",

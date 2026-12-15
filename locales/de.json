@@ -138,7 +138,8 @@
         "error": "Beim Abrufen der Versandtarife sind ein oder mehrere Fehler aufgetreten:",
         "not_found": "Wir liefern leider nicht an Ihre Adresse.",
         "one_result": "Es gibt einen Versandtarif für Ihre Adresse:",
-        "multiple_results": "Es gibt mehrere Versandtarife für Ihre Adresse:"
+        "multiple_results": "Es gibt mehrere Versandtarife für Ihre Adresse:",
+        "free": "GRATIS"
       },
       "discount": {
         "title": "Rabatt",

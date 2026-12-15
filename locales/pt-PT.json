@@ -138,7 +138,8 @@
         "error": "Ocorreram um ou mais erros durante a recuperação dos custos de envio:",
         "not_found": "Lamentamos, mas não enviamos para o seu endereço.",
         "one_result": "Existe uma taxa de envio para o seu endereço",
-        "multiple_results": "Existem diferentes opções de envio para a sua morada:"
+        "multiple_results": "Existem diferentes opções de envio para a sua morada:",
+        "free": "GRÁTIS"
       },
       "discount": {
         "title": "Desconto",

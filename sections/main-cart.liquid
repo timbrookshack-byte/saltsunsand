@@ -457,7 +457,25 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M1 1L9 9L17 1"></path>
                       </svg>
                     </summary>
-                    <form class="details__content grid gap-4 md:gap-6" action="{{ routes.cart_url }}" method="POST" novalidate is="shipping-calculator">
+                    {%- liquid
+                      comment
+                        The threshold lives on the free_shipping block, which is
+                        rendered further down the section, so find it here and
+                        hand the same decision to the estimator.
+                      endcomment
+                      assign ship_free_amounts = ''
+                      for ship_block in section.blocks
+                        if ship_block.type == 'free_shipping' and ship_block.settings.minimum_amount != blank
+                          assign ship_free_amounts = ship_block.settings.minimum_amount
+                          break
+                        endif
+                      endfor
+                      capture ship_free_state
+                        render 'free-shipping-state', amounts: ship_free_amounts
+                      endcapture
+                      assign ship_free_state = ship_free_state | strip
+                    -%}
+                    <form class="details__content grid gap-4 md:gap-6" action="{{ routes.cart_url }}" method="POST" novalidate is="shipping-calculator" data-free-shipping="{{ ship_free_state }}">
                       <div class="grid{% unless section.settings.add_discount_code %} xl:flex{% endunless %} gap-4">
                         <country-province class="grid{% unless section.settings.add_discount_code %} xl:flex{% endunless %} gap-4"{% if shop.customer_accounts_enabled and customer %} data-country="{{ customer.default_address.country }}"{% if customer.default_address.province != '' %} data-province="{{ customer.default_address.province }}"{% endif %}{% endif %}>
                           <div class="field">

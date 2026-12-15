@@ -138,7 +138,8 @@
         "error": "Při získávání sazeb za dopravu došlo k jedné nebo více chybám.",
         "not_found": "Omlouváme se, ale na zadanou adresu nelze zboží doručit.",
         "one_result": "Na vaši adresu je k dispozici jedna sazba za dopravu. ",
-        "multiple_results": "Na vaši adresu je k dispozici několik sazeb za dopravu."
+        "multiple_results": "Na vaši adresu je k dispozici několik sazeb za dopravu.",
+        "free": "ZDARMA"
       },
       "discount": {
         "title": "Sleva",

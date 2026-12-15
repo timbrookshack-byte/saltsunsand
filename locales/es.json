@@ -138,7 +138,8 @@
         "error": "Se han producido uno o más errores al recuperar las tarifas de envío:",
         "not_found": "Lo sentimos, no realizamos envíos a tu dirección.",
         "one_result": "Hay una tarifa de envío para tu dirección:",
-        "multiple_results": "Hay varias tarifas de envío para tu dirección:"
+        "multiple_results": "Hay varias tarifas de envío para tu dirección:",
+        "free": "GRATIS"
       },
       "discount": {
         "title": "Descuento",

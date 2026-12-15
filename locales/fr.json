@@ -138,7 +138,8 @@
         "error": "Une ou plusieurs erreurs se sont produites lors de la récupération des tarifs d'expédition:",
         "not_found": "Désolé, nous ne livrons pas à votre adresse.",
         "one_result": "Il n'y a qu'un seul tarif d'expédition pour votre adresse:",
-        "multiple_results": "Il y a plusieurs tarifs d'expédition pour votre adresse:"
+        "multiple_results": "Il y a plusieurs tarifs d'expédition pour votre adresse:",
+        "free": "GRATUIT"
       },
       "discount": {
         "title": "Réduction",

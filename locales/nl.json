@@ -138,7 +138,8 @@
         "error": "Er zijn één of meer fouten opgetreden bij het ophalen van de verzendtarieven:",
         "not_found": "Helaas verzenden wij niet naar uw adres.",
         "one_result": "Er geldt één verzendtarief voor uw adres:",
-        "multiple_results": "Er zijn meerdere verzendtarieven voor uw adres:"
+        "multiple_results": "Er zijn meerdere verzendtarieven voor uw adres:",
+        "free": "GRATIS"
       },
       "discount": {
         "title": "Korting",

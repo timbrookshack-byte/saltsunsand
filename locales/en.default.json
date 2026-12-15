@@ -138,7 +138,8 @@
         "error": "One or more errors occurred while retrieving the shipping rates:",
         "not_found": "Sorry, we do not ship to your address.",
         "one_result": "There is one shipping rate for your address:",
-        "multiple_results": "There are multiple shipping rates for your address:"
+        "multiple_results": "There are multiple shipping rates for your address:",
+        "free": "FREE"
       },
       "discount": {
         "title": "Discount",

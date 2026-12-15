@@ -1,0 +1,79 @@
+{%- doc -%}
+  Decides whether the cart currently qualifies for free shipping, so the
+  shipping estimator can strike out rates the way checkout already does.
+
+  Outputs one of three things, and the empty string is meaningful:
+    "true"  - the cart has reached the threshold
+    "false" - a threshold is configured and the cart has not reached it
+    ""      - no threshold is configured, so the caller must leave rates alone
+
+  The third case matters. `/cart/shipping_rates.json` returns undiscounted
+  carrier rates, so the estimator cannot tell on its own whether shipping will
+  end up free; with nothing configured it should show the rate as the carrier
+  gave it rather than guess.
+
+  The threshold format is the free shipping bar's own setting, so this accepts
+  either a plain amount or per-currency pairs such as "AUD:100,USD:80", and
+  excludes gift wrap from the total exactly as free-shipping-bar.liquid does.
+  Sharing one rule is the point: the estimator and the progress bar sit on the
+  same page, and a shopper who is told "you have earned free shipping" must not
+  then be quoted a shipping charge two inches below it.
+
+  This follows the THEME's configured threshold, which is what the rest of the
+  page already promises. It is not read from the Shopify discount itself, so if
+  the two ever drift apart, fix the setting rather than this snippet.
+
+  @param {string} amounts - The raw minimum_amount setting, or blank.
+
+  @example
+  {% capture state %}{% render 'free-shipping-state', amounts: block.settings.minimum_amount %}{% endcapture %}
+{%- enddoc -%}
+
+{%- liquid
+  assign fs_minimum = ''
+
+  if amounts != blank
+    assign fs_amounts = amounts | remove: ' '
+
+    if fs_amounts contains ':'
+      assign fs_pairs = fs_amounts | split: ','
+      for fs_pair in fs_pairs
+        assign fs_parts = fs_pair | split: ':'
+        assign fs_code = fs_parts | first | upcase
+        if fs_code == cart.currency.iso_code
+          assign fs_minimum = fs_parts | last
+          break
+        endif
+      endfor
+    else
+      assign fs_minimum = fs_amounts
+    endif
+  endif
+
+  if fs_minimum == ''
+    echo ''
+  else
+    assign fs_total = cart.total_price
+
+    comment
+      Gift wrap is a product line but not a reason to have earned free
+      shipping, so it comes off the total here as it does on the bar.
+    endcomment
+    if cart != empty and settings.gift_wrap_product != blank and settings.gift_wrap_product.available
+      assign fs_wrap_variant = settings.gift_wrap_product.first_available_variant
+      assign fs_wrap_items = cart.items | where: 'variant_id', fs_wrap_variant.id
+      assign fs_wrap_total = 0
+      for fs_item in fs_wrap_items
+        assign fs_wrap_total = fs_wrap_total | plus: fs_item.final_line_price
+      endfor
+      assign fs_total = fs_total | minus: fs_wrap_total
+    endif
+
+    assign fs_minimum_cents = fs_minimum | times: 100
+    if fs_total >= fs_minimum_cents
+      echo 'true'
+    else
+      echo 'false'
+    endif
+  endif
+-%}

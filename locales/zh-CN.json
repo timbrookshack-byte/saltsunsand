@@ -138,7 +138,8 @@
         "error": "检索运费时发生一个或多个错误：",
         "not_found": "抱歉，我们不会运送到您的地址。",
         "one_result": "您的地址有一种运费：",
-        "multiple_results": "您的地址有多种运费："
+        "multiple_results": "您的地址有多种运费：",
+        "free": "免费"
       },
       "discount": {
         "title": "折扣",

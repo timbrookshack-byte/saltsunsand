@@ -138,7 +138,8 @@
         "error": "Si è verificato almeno un errore durante il recupero delle tariffe di spedizione:",
         "not_found": "Siamo spiacenti, non effettuiamo spedizioni al tuo indirizzo.",
         "one_result": "C'è un'unica tariffa di spedizione per il tuo indirizzo:",
-        "multiple_results": "Ci sono più tariffe di spedizione per il tuo indirizzo:"
+        "multiple_results": "Ci sono più tariffe di spedizione per il tuo indirizzo:",
+        "free": "GRATIS"
       },
       "discount": {
         "title": "Sconto",

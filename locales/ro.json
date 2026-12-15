@@ -138,7 +138,8 @@
         "error": "Au apărut una sau mai multe erori la preluarea tarifelor de expediere:",
         "not_found": "Ne pare rău, nu livrăm la adresa dvs.",
         "one_result": "Există o singură rată de livrare pentru adresa dvs.:",
-        "multiple_results": "Există mai multe tarife de expediere pentru adresa dvs.:"
+        "multiple_results": "Există mai multe tarife de expediere pentru adresa dvs.:",
+        "free": "GRATUIT"
       },
       "discount": {
         "title": "Reducere",

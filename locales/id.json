@@ -138,7 +138,8 @@
         "error": "Satu atau lebih kesalahan terjadi saat mengambil tarif pengiriman:",
         "not_found": "Maaf, kami tidak mengirim ke alamat Anda.",
         "one_result": "Ada satu tarif pengiriman untuk alamat Anda:",
-        "multiple_results": "Ada beberapa tarif pengiriman untuk alamat Anda:"
+        "multiple_results": "Ada beberapa tarif pengiriman untuk alamat Anda:",
+        "free": "GRATIS"
       },
       "discount": {
         "title": "Diskon",

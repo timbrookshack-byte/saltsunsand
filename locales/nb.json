@@ -138,7 +138,8 @@
         "error": "En eller flere feil oppstod under innhenting av fraktpriser:",
         "not_found": "Vi sender dessverre ikke til din adresse.",
         "one_result": "Det er én fraktpris for din adresse:",
-        "multiple_results": "Det finnes flere fraktpriser for din adresse:"
+        "multiple_results": "Det finnes flere fraktpriser for din adresse:",
+        "free": "GRATIS"
       },
       "discount": {
         "title": "Rabatt",

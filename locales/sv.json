@@ -138,7 +138,8 @@
         "error": "Ett eller flera fel uppstod vid hämtning av fraktkostnader:",
         "not_found": "Tyvärr, vi levererar inte till din adress.",
         "one_result": "Det finns en fraktkostnad för din adress:",
-        "multiple_results": "Det finns flera fraktkostnader för din adress:"
+        "multiple_results": "Det finns flera fraktkostnader för din adress:",
+        "free": "GRATIS"
       },
       "discount": {
         "title": "Rabatt",

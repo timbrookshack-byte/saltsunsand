@@ -138,7 +138,8 @@
         "error": "Der opstod en fejl",
         "not_found": "Vi sender ikke til din adresse",
         "one_result": "Der er ét resultat for din adresse",
-        "multiple_results": "Der er flere resultater for din adresse"
+        "multiple_results": "Der er flere resultater for din adresse",
+        "free": "GRATIS"
       },
       "discount": {
         "title": "Rabat",

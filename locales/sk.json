@@ -138,7 +138,8 @@
         "error": "Pri získavaní sadzieb za dopravu došlo k jednej alebo viacerým chybám.",
         "not_found": "Ospravedlňujeme sa, ale na zadanú adresu nemožno tovar doručiť.",
         "one_result": "Na vašu adresu je k dispozícii jedna sadzba za dopravu. ",
-        "multiple_results": "Na vašu adresu je k dispozícii niekoľko sadzieb za dopravu."
+        "multiple_results": "Na vašu adresu je k dispozícii niekoľko sadzieb za dopravu.",
+        "free": "ZDARMA"
       },
       "discount": {
         "title": "Zľava",

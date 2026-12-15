@@ -138,7 +138,8 @@
         "error": "Podczas pobierania stawek wysyłki wystąpił jeden lub więcej błędów:",
         "not_found": "Przepraszamy, nie wysyłamy pod Twój adres.",
         "one_result": "Dla Twojego adresu obowiązuje jedna stawka za wysyłkę:",
-        "multiple_results": "Istnieje wiele stawek wysyłki dla Twojego adresu:"
+        "multiple_results": "Istnieje wiele stawek wysyłki dla Twojego adresu:",
+        "free": "ZA DARMO"
       },
       "discount": {
         "title": "Rabat",
