@@ -16,8 +16,8 @@
           "type": "ai_gen_block_c854048",
           "disabled": true,
           "settings": {
-            "heading": "LAST CHANCE SALE!",
-            "subtext": "Time is running out for Pre Xmas Delivery! Up to 40% off sitewide + Free Shipping on sales over $100",
+            "heading": "BOXING DAY SALE IS LIVE",
+            "subtext": "UP TO 40% OFF WITH FREE SHIPPING OVER $100",
             "max_width": 1200,
             "text_alignment": "center",
             "spacing_between": 16,
@@ -28,11 +28,11 @@
             "subtext_size_mobile": 16,
             "padding_mobile": 35,
             "background_color": "#000000",
-            "heading_color": "#ffffff",
-            "subtext_color": "#ffffff",
-            "accent_color": "#e11d48",
+            "heading_color": "#ffd400",
+            "subtext_color": "#ffd400",
+            "accent_color": "#ffd400",
             "show_pattern": true,
-            "pattern_color": "#e11d48",
+            "pattern_color": "#ffd400",
             "pattern_opacity": 15
           },
           "blocks": {}
@@ -60,9 +60,9 @@
       "blocks": {
         "ai_gen_block_c854048_N4c86C": {
           "type": "ai_gen_block_c854048",
-          "name": "Last Chance banner",
+          "name": "Boxing Day banner",
           "settings": {
-            "heading": "LAST CHANCE SALE!",
+            "heading": "BOXING DAY SALE IS LIVE",
             "subtext": "UP TO 40% OFF WITH FREE SHIPPING OVER $100",
             "max_width": 1200,
             "text_alignment": "center",
@@ -73,12 +73,12 @@
             "heading_size_mobile": 32,
             "subtext_size_mobile": 16,
             "padding_mobile": 20,
-            "background_color": "#e11d48",
-            "heading_color": "#ffffff",
-            "subtext_color": "#ffffff",
-            "accent_color": "#ffffff",
+            "background_color": "#000000",
+            "heading_color": "#ffd400",
+            "subtext_color": "#ffd400",
+            "accent_color": "#ffd400",
             "show_pattern": true,
-            "pattern_color": "#ffffff",
+            "pattern_color": "#ffd400",
             "pattern_opacity": 15
           },
           "blocks": {}
