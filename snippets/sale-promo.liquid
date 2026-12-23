@@ -17,16 +17,12 @@
   is half of what is being offered, not a footnote.
 
   CAMPAIGN COPY for the Boxing Day sale, ends midnight at the close of
-  31 December 2026. It hides itself after that moment so a passed deadline
-  cannot outlive the sale.
+  3 January 2027, which is the date the sale was actually given. It hides
+  itself after that moment so a passed deadline cannot outlive the sale.
 
-  THAT DATE IS A PLACEHOLDER and the one thing here most likely to be wrong:
-  the sale was given no end date, and 31 December was chosen only because a
-  Boxing Day sale usually runs to New Year. Set it to the real date. Too early
-  and the offer silently disappears mid-sale; too late and the page promises a
-  discount the cart will not give. Change the muted terms line below to match
-  whatever is set here -- they are deliberately two separate strings, so they
-  can drift apart if only one is edited.
+  Two strings carry that date: the timestamp below and the muted terms line
+  further down. They are deliberately separate, so change both together or
+  the page will state one deadline and enforce another.
 
   Delete this snippet and its two render tags in main-product.liquid when the
   sale is over.
@@ -59,13 +55,13 @@
   endif
 
   comment
-    Self-expire at midnight ending 31 Dec, Brisbane (UTC+10, no DST) — hence
-    1 Jan at 00:00. Fails open if the date cannot be parsed: showing the
+    Self-expire at midnight ending 3 Jan, Brisbane (UTC+10, no DST) — hence
+    4 Jan at 00:00. Fails open if the date cannot be parsed: showing the
     offer a little long during the sale beats hiding a live offer because of a
     filter quirk.
   endcomment
   assign sale_now = 'now' | date: '%s' | plus: 0
-  assign sale_ends = '2027-01-01T00:00:00+10:00' | date: '%s' | plus: 0
+  assign sale_ends = '2027-01-04T00:00:00+10:00' | date: '%s' | plus: 0
   if sale_ends > 0 and sale_now > sale_ends
     assign sale_show = false
   endif
@@ -135,7 +131,7 @@
     </p>
 
     <p class="text-opacity text-xs font-medium leading-tight" style="margin: var(--sp-1d5) 0 0 0;">
-      {{- 'ends midnight Thu 31 Dec' -}}
+      {{- 'ends midnight Sun 3 Jan' -}}
     </p>
   </div>
 {%- endif -%}

@@ -116,6 +116,7 @@
     },
     "christmas-cutoffs": {
       "type": "christmas-cutoffs",
+      "disabled": true,
       "blocks": {
           "cutoff-1": {
             "type": "cutoff",
