@@ -457,8 +457,9 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M1 1L9 9L17 1"></path>
                       </svg>
                     </summary>
+                    {%- comment -%} Free shipping needs BOTH: a destination in free-shipping-state, and the discount's $100 minimum. {%- endcomment -%}
                     {%- capture ship_free_countries -%}{%- render 'free-shipping-state' -%}{%- endcapture -%}
-                    <form class="details__content grid gap-4 md:gap-6" action="{{ routes.cart_url }}" method="POST" novalidate is="shipping-calculator" data-free-shipping-countries="{{ ship_free_countries | strip | escape }}">
+                    <form class="details__content grid gap-4 md:gap-6" action="{{ routes.cart_url }}" method="POST" novalidate is="shipping-calculator" data-free-shipping-countries="{{ ship_free_countries | strip | escape }}" data-free-shipping-qualifies="{% if cart.total_price >= 10000 %}true{% else %}false{% endif %}">
                       <div class="grid{% unless section.settings.add_discount_code %} xl:flex{% endunless %} gap-4">
                         <country-province class="grid{% unless section.settings.add_discount_code %} xl:flex{% endunless %} gap-4"{% if shop.customer_accounts_enabled and customer %} data-country="{{ customer.default_address.country }}"{% if customer.default_address.province != '' %} data-province="{{ customer.default_address.province }}"{% endif %}{% endif %}>
                           <div class="field">
@@ -668,14 +669,29 @@
 
                   {%- when 'free_shipping' -%}
                     {%- liquid
-                      comment
-                        The amount is no longer parsed here: free shipping is
-                        decided by destination, not cart value, so the snippet
-                        makes that call. A value left in the setting still acts
-                        as the merchant's on/off switch for showing the notice.
-                      endcomment
                       if block.settings.minimum_amount != blank
-                        render 'free-shipping-bar'
+                        assign minimum_amounts = block.settings.minimum_amount | remove: ' '
+                        assign show_free_shipping_bar = false
+              
+                        if minimum_amounts contains ':'
+                          assign minimum_amounts = minimum_amounts | split: ','
+                          for amount in minimum_amounts
+                            assign amount_parts = amount | split: ':'
+                            assign currency_code = amount_parts | first | upcase
+                            if currency_code == cart.currency.iso_code
+                              assign minimum_amount = amount_parts | last
+                              assign show_free_shipping_bar = true
+                              break
+                            endif
+                          endfor
+                        else
+                          assign minimum_amount = minimum_amounts
+                          assign show_free_shipping_bar = true
+                        endif
+                        
+                        if show_free_shipping_bar
+                          render 'free-shipping-bar', minimum_amount: minimum_amount
+                        endif
                       endif
                     -%}
 

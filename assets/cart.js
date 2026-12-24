@@ -496,16 +496,17 @@ if (!customElements.get('shipping-calculator')) {
 
       formatShippingRates(shippingRates, country) {
         // `/cart/shipping_rates.json` returns raw carrier rates with no
-        // discounts applied, so a destination that ships free at checkout
-        // still gets a price back here. The store's free shipping discount is
-        // by destination with no minimum and no cap, so the test is where the
-        // order is going, not what it is worth -- a cart-total threshold would
-        // quote a charge to a small Australian order and promise free shipping
-        // on a large American one.
+        // discounts applied, so a cart that ships free at checkout still gets
+        // a price back here. The discount has two conditions and both must
+        // hold: the destination is one that ships free, and the cart has
+        // reached the minimum subtotal. Either alone would over-promise --
+        // destination alone quotes free shipping on a $20 Australian cart,
+        // and subtotal alone promises it on a large American one.
         let freeShipping = false;
         try {
           const freeCountries = JSON.parse(this.dataset.freeShippingCountries || '[]');
-          freeShipping = freeCountries.includes(country);
+          const qualifies = this.dataset.freeShippingQualifies === 'true';
+          freeShipping = qualifies && freeCountries.includes(country);
         }
         catch (error) {
           // Malformed list: quote the rate as the carrier gave it. Showing a
