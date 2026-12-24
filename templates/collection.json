@@ -85,29 +85,6 @@
     "176300731396da576d": {
       "type": "_blocks",
       "blocks": {
-        "ai_gen_block_7d33177_BgCVYp": {
-          "type": "ai_gen_block_7d33177",
-          "disabled": true,
-          "settings": {
-            "heading": "Summer Clearance Sale is Live!",
-            "end_date": "2026-02-15",
-            "end_time": "23:59:59",
-            "expired_message": "This offer has ended",
-            "stock_message": "Up to 40% off sitewide + Free Shipping on sales over $100",
-            "stock_subtext": "",
-            "background_color": "#0097b2",
-            "text_color": "#ffffff",
-            "timer_bg_color": "#ffffff",
-            "timer_text_color": "#171717",
-            "heading_size": 34,
-            "timer_size": 28,
-            "message_size": 26,
-            "subtext_size": 14,
-            "padding_vertical": 30,
-            "padding_horizontal": 40
-          },
-          "blocks": {}
-        }
       },
       "block_order": [
         "ai_gen_block_7d33177_BgCVYp"

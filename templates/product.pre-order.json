@@ -48,7 +48,7 @@
           "type": "countdown",
           "settings": {
             "heading": "Hurry up!",
-            "subheading": "Sale end in:",
+            "subheading": "Sale ends in:",
             "color_text": "#e11d48",
             "color_background": "#fff1f2",
             "gradient_background": ""

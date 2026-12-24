@@ -82,29 +82,6 @@
             "pattern_opacity": 15
           },
           "blocks": {}
-        },
-        "ai_gen_block_7d33177_j4RHm8": {
-          "type": "ai_gen_block_7d33177",
-          "disabled": true,
-          "settings": {
-            "heading": "STRICTLY LIMITED TIME",
-            "end_date": "2025-12-31",
-            "end_time": "23:59:59",
-            "expired_message": "This offer has ended",
-            "stock_message": "Up to 40% off sitewide + Free Shipping on sales over $100!",
-            "stock_subtext": "",
-            "background_color": "#ffffff",
-            "text_color": "#171717",
-            "timer_bg_color": "#ffffff",
-            "timer_text_color": "#0bf5b6",
-            "heading_size": 28,
-            "timer_size": 34,
-            "message_size": 32,
-            "subtext_size": 14,
-            "padding_vertical": 30,
-            "padding_horizontal": 40
-          },
-          "blocks": {}
         }
       },
       "block_order": [
@@ -113,79 +90,6 @@
       ],
       "name": "Countdown banner",
       "settings": {}
-    },
-    "christmas-cutoffs": {
-      "type": "christmas-cutoffs",
-      "disabled": true,
-      "blocks": {
-          "cutoff-1": {
-            "type": "cutoff",
-            "settings": {
-              "destination": "WA",
-              "cutoff": "Thu 17 Dec"
-            }
-          },
-          "cutoff-2": {
-            "type": "cutoff",
-            "settings": {
-              "destination": "NT",
-              "cutoff": "Thu 17 Dec"
-            }
-          },
-          "cutoff-3": {
-            "type": "cutoff",
-            "settings": {
-              "destination": "VIC",
-              "cutoff": "Fri 18 Dec"
-            }
-          },
-          "cutoff-4": {
-            "type": "cutoff",
-            "settings": {
-              "destination": "SA",
-              "cutoff": "Fri 18 Dec"
-            }
-          },
-          "cutoff-5": {
-            "type": "cutoff",
-            "settings": {
-              "destination": "TAS",
-              "cutoff": "Fri 18 Dec"
-            }
-          },
-          "cutoff-6": {
-            "type": "cutoff",
-            "settings": {
-              "destination": "NSW / ACT",
-              "cutoff": "Mon 21 Dec"
-            }
-          },
-          "cutoff-7": {
-            "type": "cutoff",
-            "settings": {
-              "destination": "QLD",
-              "cutoff": "Mon 21 Dec"
-            }
-          }
-      },
-      "block_order": [
-          "cutoff-1",
-          "cutoff-2",
-          "cutoff-3",
-          "cutoff-4",
-          "cutoff-5",
-          "cutoff-6",
-          "cutoff-7"
-      ],
-      "settings": {
-        "heading": "Christmas delivery cutoffs",
-        "summary_note": "order by Mon 21 Dec for QLD & NSW",
-        "dispatch_note": "Dispatched from Brisbane, QLD. Dates are the last order dates for delivery before Christmas.",
-        "hide_after": "2026-12-24",
-        "open_by_default": false,
-        "color_background": "#171717",
-        "color_text": "#ffffff"
-      }
     },
     "collection-list": {
       "type": "collection-list",
@@ -454,29 +358,6 @@
             "pattern_opacity": 15
           },
           "blocks": {}
-        },
-        "ai_gen_block_7d33177_MeWe3x": {
-          "type": "ai_gen_block_7d33177",
-          "disabled": true,
-          "settings": {
-            "heading": "FINAL CHANCE TO SAVE!!",
-            "end_date": "2026-02-15",
-            "end_time": "23:59:59",
-            "expired_message": "This offer has ended",
-            "stock_message": "Up to 40% off sitewide + Free Shipping on sales over $100!",
-            "stock_subtext": "",
-            "background_color": "#0097b2",
-            "text_color": "#ffffff",
-            "timer_bg_color": "#0097b2",
-            "timer_text_color": "#ffffff",
-            "heading_size": 32,
-            "timer_size": 34,
-            "message_size": 28,
-            "subtext_size": 14,
-            "padding_vertical": 15,
-            "padding_horizontal": 30
-          },
-          "blocks": {}
         }
       },
       "block_order": [
@@ -526,7 +407,7 @@
         "show_view_all": false,
         "columns_mobile": "1",
         "swipe_on_mobile": true,
-        "heading": "Trending Looks in Outdoor Decor! Shop our Summer Clearance Sale now!",
+        "heading": "Trending Looks in Outdoor Decor! Shop the Boxing Day Sale now!",
         "heading_size": "title-sm",
         "heading_alignment": "text-left md:items-end md:flex-row",
         "heading_tag": "h2",
@@ -896,7 +777,6 @@
     "17618737105903b28e",
     "1761865477be258271",
     "blocks_7bkRKB",
-    "christmas-cutoffs",
     "collection-list",
     "featured_product_RcrBRN",
     "blocks_Q3Bqky",
