@@ -38,9 +38,21 @@
   assign sale_target = variant | default: product.selected_or_first_available_variant
 
   comment
-    Free shipping is an order-level threshold, in cents to match variant.price.
+    Shipping is free by DESTINATION, not by order value. The store's Free
+    Shipping discount has no minimum and no cap, and covers Australia only,
+    so there is no threshold to state and nothing for the shopper to reach.
+    The country list is the same one the cart and the shipping estimator use,
+    so all three say the same thing.
   endcomment
-  assign sale_free_shipping_min = 10000
+  capture sale_free_countries
+    render 'free-shipping-state'
+  endcapture
+  assign sale_free_countries = sale_free_countries | strip
+  assign sale_free_needle = '"' | append: localization.country.name | append: '"'
+  assign sale_ships_free = false
+  if sale_free_countries contains sale_free_needle
+    assign sale_ships_free = true
+  endif
 
   comment
     A gift card is not part of a sitewide discount and ships nothing, so
@@ -78,14 +90,14 @@
     endif
 
     comment
-      Where the item alone already clears the threshold, say the shipping is
-      included rather than restating a condition the shopper has already met.
-      Below it, naming the threshold is both accurate and a reason to add more.
+      "No minimum" is the point: the old copy told the shopper to spend $100
+      to earn something they already had, which is a hurdle invented by the
+      page. Outside the free destinations there is no shipping offer at all,
+      so the chip is dropped rather than softened into a false one.
     endcomment
-    if sale_price >= sale_free_shipping_min
-      assign sale_shipping = 'Free shipping included'
-    else
-      assign sale_shipping = 'Free shipping on orders over $100'
+    assign sale_shipping = ''
+    if sale_ships_free
+      assign sale_shipping = 'Free shipping, no minimum'
     endif
 
     if sale_on_sale
@@ -121,14 +133,16 @@
       </p>
     {%- endif -%}
 
-    <p style="margin: var(--sp-1d5) 0 0 0;">
-      <span
-        class="text-sm font-bold leading-tight"
-        style="display: inline-block; background: rgb(var(--color-success-background)); color: rgb(var(--color-success-text)); padding: 5px 10px; border-radius: 4px;"
-      >
-        {{- sale_shipping -}}
-      </span>
-    </p>
+    {%- if sale_shipping != blank -%}
+      <p style="margin: var(--sp-1d5) 0 0 0;">
+        <span
+          class="text-sm font-bold leading-tight"
+          style="display: inline-block; background: rgb(var(--color-success-background)); color: rgb(var(--color-success-text)); padding: 5px 10px; border-radius: 4px;"
+        >
+          {{- sale_shipping -}}
+        </span>
+      </p>
+    {%- endif -%}
 
     <p class="text-opacity text-xs font-medium leading-tight" style="margin: var(--sp-1d5) 0 0 0;">
       {{- 'ends midnight Sun 3 Jan' -}}
