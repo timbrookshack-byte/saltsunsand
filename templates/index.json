@@ -16,7 +16,7 @@
           "type": "ai_gen_block_c854048",
           "disabled": true,
           "settings": {
-            "heading": "BOXING DAY SALE IS LIVE",
+            "heading": "CLEARANCE SALE",
             "subtext": "UP TO 40% OFF WITH FREE SHIPPING OVER $100",
             "max_width": 1200,
             "text_alignment": "center",
@@ -60,9 +60,9 @@
       "blocks": {
         "ai_gen_block_c854048_N4c86C": {
           "type": "ai_gen_block_c854048",
-          "name": "Boxing Day banner",
+          "name": "Clearance banner",
           "settings": {
-            "heading": "BOXING DAY SALE IS LIVE",
+            "heading": "CLEARANCE SALE",
             "subtext": "UP TO 40% OFF WITH FREE SHIPPING OVER $100",
             "max_width": 1200,
             "text_alignment": "center",
@@ -335,10 +335,10 @@
       "blocks": {
         "ai_gen_block_c854048_HPfX3f": {
           "type": "ai_gen_block_c854048",
-          "name": "Boxing Day banner",
+          "name": "Clearance banner",
           "disabled": true,
           "settings": {
-            "heading": "BOXING DAY SALE",
+            "heading": "CLEARANCE SALE",
             "subtext": "Up to 40% off sitewide | Limited time only",
             "max_width": 1200,
             "text_alignment": "center",
