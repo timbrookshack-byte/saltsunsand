@@ -131,8 +131,10 @@
 
   <div class="ai-bf-banner-container-{{ ai_gen_id }}">
     {% if block.settings.heading != blank %}
+      {%- comment -%} Scheduled campaign changeover; see campaign-rename.liquid. {%- endcomment -%}
+      {%- capture ai_bf_heading -%}{%- render 'campaign-rename', text: block.settings.heading -%}{%- endcapture -%}
       <h2 class="ai-bf-banner-heading-{{ ai_gen_id }}">
-        {{ block.settings.heading }}
+        {{ ai_bf_heading }}
       </h2>
     {% endif %}
 

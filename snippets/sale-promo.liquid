@@ -16,13 +16,14 @@
   beneath. The shipping offer is a chip rather than a line of terms because it
   is half of what is being offered, not a footnote.
 
-  CAMPAIGN COPY for the Boxing Day sale, ends midnight at the close of
-  3 January 2027, which is the date the sale was actually given. It hides
-  itself after that moment so a passed deadline cannot outlive the sale.
+  CAMPAIGN COPY for two sales in sequence: Boxing Day to midnight ending
+  3 January 2027, then the clearance sale from 2am on 4 January to midnight
+  ending 31 January. The changeover is time-based and happens by itself; see
+  the comment on it below. Each campaign hides itself once its own deadline
+  passes, so a stale deadline cannot outlive the sale it belongs to.
 
-  Two strings carry that date: the timestamp below and the muted terms line
-  further down. They are deliberately separate, so change both together or
-  the page will state one deadline and enforce another.
+  Name, terms line and expiry timestamp travel together per campaign, so
+  change all three or the page will state one deadline and enforce another.
 
   Delete this snippet and its two render tags in main-product.liquid when the
   sale is over.
@@ -72,13 +73,37 @@
   endif
 
   comment
-    Self-expire at midnight ending 3 Jan, Brisbane (UTC+10, no DST) — hence
-    4 Jan at 00:00. Fails open if the date cannot be parsed: showing the
-    offer a little long during the sale beats hiding a live offer because of a
+    SCHEDULED CHANGEOVER, set up 31 Dec 2026 before the owner went away.
+
+    Boxing Day runs to midnight ending Sun 3 Jan (so 4 Jan 00:00). The
+    clearance sale takes over at 2am Mon 4 Jan and runs to midnight ending
+    Sun 31 Jan (so 1 Feb 00:00). Both campaigns' copy lives here on purpose:
+    this snippet makes the price claim, so it flips itself at the right moment
+    whether or not the scheduled job that updates the banner copy succeeds.
+
+    The two hours between the campaigns are deliberate, not a bug. Boxing Day
+    has ended and the clearance has not begun, so no campaign name is claimed;
+    prices are unchanged throughout.
+
+    All dates are Brisbane (UTC+10, no DST). Fails open if a date cannot be
+    parsed: showing the offer a little long beats hiding a live one over a
     filter quirk.
+
+    AFTER 4 JAN this is dead weight — drop the Boxing Day branch and keep the
+    clearance strings.
   endcomment
   assign sale_now = 'now' | date: '%s' | plus: 0
+  assign sale_switch = '2027-01-04T02:00:00+10:00' | date: '%s' | plus: 0
+
+  assign sale_name = 'Boxing Day Sale'
+  assign sale_terms = 'ends midnight Sun 3 Jan'
   assign sale_ends = '2027-01-04T00:00:00+10:00' | date: '%s' | plus: 0
+  if sale_switch > 0 and sale_now >= sale_switch
+    assign sale_name = 'Clearance Sale'
+    assign sale_terms = 'ends midnight Sun 31 Jan'
+    assign sale_ends = '2027-02-01T00:00:00+10:00' | date: '%s' | plus: 0
+  endif
+
   if sale_ends > 0 and sale_now > sale_ends
     assign sale_show = false
   endif
@@ -131,7 +156,7 @@
     <span
       style="display: inline-block; background: rgb(var(--color-sale-tag)); color: rgb(var(--color-sale-tag-text)); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; line-height: 1.2;"
     >
-      {{- 'Boxing Day Sale' -}}
+      {{- sale_name -}}
     </span>
 
     {%- if sale_on_sale -%}
@@ -155,7 +180,7 @@
     {%- endif -%}
 
     <p class="text-opacity text-xs font-medium leading-tight" style="margin: var(--sp-1d5) 0 0 0;">
-      {{- 'ends midnight Sun 3 Jan' -}}
+      {{- sale_terms -}}
     </p>
   </div>
 {%- endif -%}

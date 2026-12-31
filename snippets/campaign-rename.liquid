@@ -1,0 +1,50 @@
+{%- doc -%}
+  Renames the running campaign inside a piece of copy, on a schedule.
+
+  TEMPORARY — set up on 31 Dec 2026 so the site could change campaign while
+  nobody was available to push a change by hand. At 2am on Monday 4 January
+  2027, Brisbane time, "Boxing Day Sale" becomes "Clearance Sale" wherever
+  this snippet is applied. Before that moment it returns the copy untouched.
+
+  WHY IT IS DONE IN CODE. The announcement bar and the homepage banner keep
+  their text in theme settings, which nothing can edit on a timer. Rather than
+  depend on a scheduled job firing correctly at 2am with nobody watching, the
+  swap happens at render time, so it cannot fail to happen.
+
+  It rewrites one phrase rather than replacing the whole string, so everything
+  else in the copy — the discount, the shipping offer, any later edit made in
+  the theme editor — survives untouched. Copy that does not contain the phrase
+  passes straight through, so this is harmless once the campaign has moved on.
+
+  NOTE FOR WHOEVER COMES NEXT: the theme editor will still show the old
+  "BOXING DAY SALE" text in the setting after the site has started displaying
+  "CLEARANCE SALE". That mismatch is expected. The scheduled cleanup rewrites
+  the settings properly and deletes this snippet; if it did not run, edit the
+  announcement bar and banner settings by hand and then delete this snippet
+  and its three render tags (announcements-carousel, announcements-marquee,
+  ai_gen_block_c854048).
+
+  @param {string} text - Copy that may name the campaign.
+
+  @example
+  {% capture heading %}{% render 'campaign-rename', text: block.settings.heading %}{% endcapture %}
+{%- enddoc -%}
+{%- liquid
+  assign cr_text = text
+
+  comment
+    Brisbane is UTC+10 and has no daylight saving, so the offset is fixed.
+    Fails safe: if the date cannot be parsed the comparison is false and the
+    original copy is returned, which is the state the site is already in.
+  endcomment
+  assign cr_now = 'now' | date: '%s' | plus: 0
+  assign cr_switch = '2027-01-04T02:00:00+10:00' | date: '%s' | plus: 0
+
+  if cr_switch > 0 and cr_now >= cr_switch
+    assign cr_text = cr_text | replace: 'BOXING DAY SALE IS LIVE', 'CLEARANCE SALE'
+    assign cr_text = cr_text | replace: 'BOXING DAY SALE', 'CLEARANCE SALE'
+    assign cr_text = cr_text | replace: 'Boxing Day Sale', 'Clearance Sale'
+    assign cr_text = cr_text | replace: 'Boxing Day sale', 'Clearance sale'
+  endif
+-%}
+{{- cr_text -}}

@@ -21,6 +21,9 @@
       -%}
       {%- for block in section.blocks -%}
         <div class="scrolling-text__item with-text flex items-center shrink-0" {{ block.shopify_attributes }}>
+                    {%- comment -%} Scheduled campaign changeover; see campaign-rename.liquid. {%- endcomment -%}
+          {%- capture ann_text -%}{%- render 'campaign-rename', text: block.settings.text -%}{%- endcapture -%}
+          {%- capture ann_text_mobile -%}{%- render 'campaign-rename', text: block.settings.text_mobile -%}{%- endcapture -%}
           {%- capture announcement_content -%}
             {%- if block.settings.icon != 'none' -%}
               <span class="announcement-icon{% if block.settings.hide_icon_mobile %} hidden md:block{% endif %}">
@@ -30,14 +33,14 @@
 
             {%- if block.settings.text_mobile != blank -%}
               <p class="announcement-text leading-tight md:hidden">
-                {%- render 'highlighted-text', content: block.settings.text_mobile, style: block.settings.highlighted_text, scribble: block.settings.highlighted_scribble, gradient: with_gradient -%}
+                {%- render 'highlighted-text', content: ann_text_mobile, style: block.settings.highlighted_text, scribble: block.settings.highlighted_scribble, gradient: with_gradient -%}
               </p>
               <p class="announcement-text leading-tight hidden md:block">
-                {%- render 'highlighted-text', content: block.settings.text, style: block.settings.highlighted_text, scribble: block.settings.highlighted_scribble, gradient: with_gradient -%}
+                {%- render 'highlighted-text', content: ann_text, style: block.settings.highlighted_text, scribble: block.settings.highlighted_scribble, gradient: with_gradient -%}
               </p>
             {%- else -%}
               <p class="announcement-text leading-tight">
-                {%- render 'highlighted-text', content: block.settings.text, style: block.settings.highlighted_text, scribble: block.settings.highlighted_scribble, gradient: with_gradient -%}
+                {%- render 'highlighted-text', content: ann_text, style: block.settings.highlighted_text, scribble: block.settings.highlighted_scribble, gradient: with_gradient -%}
               </p>
             {%- endif -%}
           {%- endcapture -%}
